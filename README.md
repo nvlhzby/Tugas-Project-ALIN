@@ -31,31 +31,64 @@ Pesan kemudian dipecah menjadi blok-blok vektor kolom berukuran $n$ (sesuai ordo
 ### 2. Matriks Kunci & Bukti Invertible ($\det(K) \neq 0$)
 Pada aplikasi disediakan dua preset studi kasus (kunci $2 \times 2$ dan $3 \times 3$). Berikut rincian lengkap **Studi Kasus Utama ($2 \times 2$)**:
 
-- **Matriks Kunci $K$:**
+**Matriks Kunci $K$:**
 
-$$K = \begin{bmatrix} 3 & 3 \\ 2 & 5 \end{bmatrix}$$
+```math
+K = \begin{bmatrix} 3 & 3 \\ 2 & 5 \end{bmatrix}
+```
 
-- **Syarat Invertible di $\mathbb{R}$ dan $\mathbb{Z}_{26}$:**
-  1. Hitung determinan dengan ekspansi kofaktor:
-     $$\det(K) = (3)(5) - (3)(2) = 15 - 6 = 9 \neq 0$$
-  2. Cek koprima terhadap modulo 26:
-     $$\gcd(9, 26) = 1$$
-     Karena $\det(K) \neq 0$ dan $\gcd(\det(K), 26) = 1$, maka matriks kunci $K$ **terbukti invertible** pada $\mathbb{Z}_{26}$.
-  3. Cari invers modular determinan:
-     $$9 \times 3 = 27 \equiv 1 \pmod{26} \implies \det(K)^{-1} \equiv 3 \pmod{26}$$
-  4. Hitung matriks Adjoin dan Invers Kunci $K^{-1} \bmod 26$:
-     $$\operatorname{adj}(K) = \begin{bmatrix} 5 & -3 \\ -2 & 3 \end{bmatrix}$$
-     $$K^{-1} \bmod 26 = 3 \cdot \begin{bmatrix} 5 & -3 \\ -2 & 3 \end{bmatrix} \bmod 26 = \begin{bmatrix} 15 & -9 \\ -6 & 9 \end{bmatrix} \bmod 26 = \begin{bmatrix} 15 & 17 \\ 20 & 9 \end{bmatrix}$$
-  5. **Verifikasi Identitas:**
-     $$K \cdot K^{-1} \bmod 26 = \begin{bmatrix} 3 & 3 \\ 2 & 5 \end{bmatrix} \begin{bmatrix} 15 & 17 \\ 20 & 9 \end{bmatrix} \bmod 26 = \begin{bmatrix} 105 & 78 \\ 130 & 79 \end{bmatrix} \bmod 26 = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix} = I_2$$
+**Syarat Invertible di $\mathbb{R}$ dan $\mathbb{Z}_{26}$:**
 
-*(Catatan: Preset kedua untuk ordo $3 \times 3$ menggunakan kunci klasik $K = \begin{bmatrix} 6 & 24 & 1 \\ 13 & 16 & 10 \\ 20 & 17 & 15 \end{bmatrix}$ dengan $\det(K) \equiv 25 \pmod{26}$ dan $\gcd(25, 26) = 1$, untuk pesan `"INFORMATIKA"`).*
+1. Hitung determinan dengan ekspansi kofaktor:
+
+```math
+\det(K) = (3)(5) - (3)(2) = 15 - 6 = 9 \neq 0
+```
+
+2. Cek koprima terhadap modulo 26:
+
+```math
+\gcd(9, 26) = 1
+```
+
+Karena $\det(K) \neq 0$ dan $\gcd(\det(K), 26) = 1$, maka matriks kunci $K$ **terbukti invertible** pada $\mathbb{Z}_{26}$.
+
+3. Cari invers modular determinan:
+
+```math
+9 \times 3 = 27 \equiv 1 \pmod{26} \implies \det(K)^{-1} \equiv 3 \pmod{26}
+```
+
+4. Hitung matriks Adjoin dan Invers Kunci $K^{-1} \bmod 26$:
+
+```math
+\operatorname{adj}(K) = \begin{bmatrix} 5 & -3 \\ -2 & 3 \end{bmatrix}
+```
+
+```math
+K^{-1} \bmod 26 = 3 \cdot \begin{bmatrix} 5 & -3 \\ -2 & 3 \end{bmatrix} \bmod 26 = \begin{bmatrix} 15 & -9 \\ -6 & 9 \end{bmatrix} \bmod 26 = \begin{bmatrix} 15 & 17 \\ 20 & 9 \end{bmatrix}
+```
+
+5. **Verifikasi Identitas:**
+
+```math
+K \cdot K^{-1} \bmod 26 = \begin{bmatrix} 3 & 3 \\ 2 & 5 \end{bmatrix} \begin{bmatrix} 15 & 17 \\ 20 & 9 \end{bmatrix} \bmod 26 = \begin{bmatrix} 105 & 78 \\ 130 & 79 \end{bmatrix} \bmod 26 = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix} = I_2
+```
+
+*Catatan:* Preset kedua untuk ordo $3 \times 3$ menggunakan kunci klasik berikut dengan $\det(K) \equiv 25 \pmod{26}$ dan $\gcd(25, 26) = 1$ untuk pesan `"INFORMATIKA"`:
+
+```math
+K_{3\times3} = \begin{bmatrix} 6 & 24 & 1 \\ 13 & 16 & 10 \\ 20 & 17 & 15 \end{bmatrix}
+```
 
 ### 3. Proses Enkripsi dan Dekripsi
 - **Pesan Asli (*Plaintext*):** `ALJABARLINIER` (13 huruf $\rightarrow$ ditambah padding `X` menjadi 14 huruf: **`ALJABARLINIERX`**, terbagi menjadi 7 blok berukuran 2).
-- **Rumus Enkripsi:** $C = K \cdot P \bmod 26$
-  Contoh perhitungan **Blok 1 (`AL`)**:
-  $$P_1 = \begin{bmatrix} 0 \\ 11 \end{bmatrix} \implies C_1 = \begin{bmatrix} 3 & 3 \\ 2 & 5 \end{bmatrix} \begin{bmatrix} 0 \\ 11 \end{bmatrix} \bmod 26 = \begin{bmatrix} 33 \\ 55 \end{bmatrix} \bmod 26 = \begin{bmatrix} 7 \\ 3 \end{bmatrix} \rightarrow \text{HD}$$
+- **Rumus Enkripsi:** $C = K \cdot P \bmod 26$. Contoh perhitungan **Blok 1 (`AL`)**:
+
+```math
+P_1 = \begin{bmatrix} 0 \\ 11 \end{bmatrix} \implies C_1 = \begin{bmatrix} 3 & 3 \\ 2 & 5 \end{bmatrix} \begin{bmatrix} 0 \\ 11 \end{bmatrix} \bmod 26 = \begin{bmatrix} 33 \\ 55 \end{bmatrix} \bmod 26 = \begin{bmatrix} 7 \\ 3 \end{bmatrix} \rightarrow \text{HD}
+```
+
 - **Hasil Enkripsi Keseluruhan (*Ciphertext*):** **`HDBSDCGLLDKKQT`**
 
 | Blok | Plaintext | Vektor $P$ | Ciphertext | Vektor $C$ |
@@ -68,21 +101,37 @@ $$K = \begin{bmatrix} 3 & 3 \\ 2 & 5 \end{bmatrix}$$
 | 6 | `IE` | `[8, 4]` | `KK` | `[10, 10]` |
 | 7 | `RX` | `[17, 23]` | `QT` | `[16, 19]` |
 
-- **Rumus Dekripsi:** $P = K^{-1} \cdot C \bmod 26$
-  Contoh verifikasi **Blok 1 (`HD`)**:
-  $$P_1 = \begin{bmatrix} 15 & 17 \\ 20 & 9 \end{bmatrix} \begin{bmatrix} 7 \\ 3 \end{bmatrix} \bmod 26 = \begin{bmatrix} 156 \\ 167 \end{bmatrix} \bmod 26 = \begin{bmatrix} 0 \\ 11 \end{bmatrix} \rightarrow \text{AL}$$
+- **Rumus Dekripsi:** $P = K^{-1} \cdot C \bmod 26$. Contoh verifikasi **Blok 1 (`HD`)**:
+
+```math
+P_1 = \begin{bmatrix} 15 & 17 \\ 20 & 9 \end{bmatrix} \begin{bmatrix} 7 \\ 3 \end{bmatrix} \bmod 26 = \begin{bmatrix} 156 \\ 167 \end{bmatrix} \bmod 26 = \begin{bmatrix} 0 \\ 11 \end{bmatrix} \rightarrow \text{AL}
+```
+
 - **Hasil Dekripsi Keseluruhan:** **`ALJABARLINIERX`** (100% kembali identik dengan *plaintext* ber-padding).
 
 ### 4. Penyelesaian SPL dengan Aturan Cramer pada Hill Cipher
 Proses dekripsi Blok 1 (`HD` = $[7, 3]^T$) juga dapat dipandang sebagai penyelesaian SPL modular $K \cdot p \equiv c \pmod{26}$:
 
-$$\begin{cases} 3p_1 + 3p_2 \equiv 7 \pmod{26} \\ 2p_1 + 5p_2 \equiv 3 \pmod{26} \end{cases}$$
+```math
+\begin{cases}
+3p_1 + 3p_2 \equiv 7 \pmod{26} \\
+2p_1 + 5p_2 \equiv 3 \pmod{26}
+\end{cases}
+```
 
 Dengan **Aturan Cramer modulo 26** ($p_i \equiv \det(K_i) \cdot \det(K)^{-1} \pmod{26}$, di mana $\det(K)^{-1} \equiv 3$):
-1. Ganti kolom ke-1 dengan $c$:
-   $$\det(K_1) = \det\begin{bmatrix} 7 & 3 \\ 3 & 5 \end{bmatrix} = 35 - 9 = 26 \implies p_1 \equiv 26 \times 3 = 78 \equiv 0 \pmod{26} \text{ (huruf A)}$$
-2. Ganti kolom ke-2 dengan $c$:
-   $$\det(K_2) = \det\begin{bmatrix} 3 & 7 \\ 2 & 3 \end{bmatrix} = 9 - 14 = -5 \implies p_2 \equiv (-5) \times 3 = -15 \equiv 11 \pmod{26} \text{ (huruf L)}$$
+
+1. Ganti kolom ke-1 dengan vektor $c$:
+
+```math
+\det(K_1) = \det\begin{bmatrix} 7 & 3 \\ 3 & 5 \end{bmatrix} = 35 - 9 = 26 \implies p_1 \equiv 26 \times 3 = 78 \equiv 0 \pmod{26} \text{ (huruf A)}
+```
+
+2. Ganti kolom ke-2 dengan vektor $c$:
+
+```math
+\det(K_2) = \det\begin{bmatrix} 3 & 7 \\ 2 & 3 \end{bmatrix} = 9 - 14 = -5 \implies p_2 \equiv (-5) \times 3 = -15 \equiv 11 \pmod{26} \text{ (huruf L)}
+```
 
 Hasil Aturan Cramer menghasilkan vektor $[0, 11]$ (**`AL`**), yang **100% cocok** dengan hasil dekripsi menggunakan invers adjoin $K^{-1} \bmod 26$.
 
