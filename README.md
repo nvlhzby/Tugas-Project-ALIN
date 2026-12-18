@@ -8,7 +8,7 @@ Mini-aplikasi berbasis **Python 3** (tanpa dependensi pihak ketiga) untuk memenu
    - **Scan / Upload Foto Matriks**: Unggah foto, *drag-and-drop*, atau tempel screenshot (`Ctrl+V`) untuk mengisi angka matriks dan SPL secara otomatis menggunakan AI Vision (`GEMINI_API_KEY` dikonfigurasi di server melalui `.env`).
 2. **Determinan (Ekspansi Kofaktor)**: Perhitungan rekursif beserta log langkah ekspansi kofaktor baris pertama dan status *invertible/singular*.
 3. **Invers Matriks**:
-   - **Metode Adjoin** dengan rumus $A^{-1} = \frac{1}{\det(A)} \cdot \operatorname{adj}(A)$ lengkap dengan matriks Minor, Kofaktor, dan Adjoin.
+   - **Metode Adjoin** dengan rumus $A^{-1} = \frac{1}{\det(A)} \cdot \text{adj}(A)$ lengkap dengan matriks Minor, Kofaktor, dan Adjoin.
    - **Metode Eliminasi Baris (Gauss-Jordan)** lengkap dengan langkah Operasi Baris Elementer (OBE).
    - Verifikasi otomatis $A \cdot A^{-1} = I$ dan perbandingan kedua metode.
 4. **Solusi SPL (Aturan Cramer)**: Menghitung $\det(A)$, matriks pengganti $A_1, \dots, A_n$, nilai $x_i = \det(A_i)/\det(A)$, dan verifikasi substitusi $Ax = b$.
@@ -62,7 +62,7 @@ Karena $\det(K) \neq 0$ dan $\gcd(\det(K), 26) = 1$, maka matriks kunci $K$ **te
 4. Hitung matriks Adjoin dan Invers Kunci $K^{-1} \bmod 26$:
 
 ```math
-\operatorname{adj}(K) = \begin{bmatrix} 5 & -3 \\ -2 & 3 \end{bmatrix}
+\text{adj}(K) = \begin{bmatrix} 5 & -3 \\ -2 & 3 \end{bmatrix}
 ```
 
 ```math
